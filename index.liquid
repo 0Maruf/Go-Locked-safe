@@ -1,0 +1,326 @@
+{%- style -%}
+  .prot-section-{{ section.id }} {
+    padding: {{ section.settings.padding_top }}px 20px {{ section.settings.padding_bottom }}px;
+    background-color: {{ section.settings.bg_color }};
+  }
+
+  .prot-container-{{ section.id }} {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 60px;
+  }
+
+  .prot-image-wrapper {
+    flex: 1;
+    min-width: 350px;
+    position: relative;
+    padding-top: 30px;
+    padding-left: 30px;
+  }
+
+  .prot-dots {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 80px;
+    height: 80px;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  .prot-main-img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    border-radius: 4px;
+    display: block;
+    box-shadow: 10px 10px 0px {{ section.settings.accent_color | color_modify: 'alpha', 0.1 }};
+  }
+
+  .prot-experience-card {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    background: #fff;
+    padding: 30px;
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    z-index: 2;
+    text-align: center;
+    min-width: 160px;
+  }
+
+  .prot-exp-num {
+    display: block;
+    font-size: 40px;
+    font-weight: 800;
+    color: {{ section.settings.accent_color }};
+    line-height: 1;
+  }
+
+  .prot-exp-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #444;
+    text-transform: uppercase;
+  }
+
+  .prot-content-wrapper {
+    flex: 1;
+    min-width: 350px;
+  }
+
+  .prot-label {
+    color: {{ section.settings.accent_color }};
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 14px;
+    margin-bottom: 15px;
+    display: block;
+  }
+
+  .prot-heading {
+    font-size: {{ section.settings.h_size }}px;
+    color: {{ section.settings.text_color }};
+    line-height: 1.2;
+    margin-bottom: 20px;
+    font-weight: 700;
+  }
+
+  .prot-text {
+    font-size: {{ section.settings.p_size }}px;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 30px;
+  }
+
+  .prot-checklist {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    list-style: none;
+    padding: 0;
+  }
+
+  .prot-check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    color: #333;
+  }
+
+  .prot-check-item svg {
+    color: {{ section.settings.accent_color }};
+    flex-shrink: 0;
+  }
+
+
+/* -------------------------- */
+/* RESPONSIVE IMPROVED CSS    */
+/* -------------------------- */
+
+  @media (max-width: 1024px) {
+    .prot-container-{{ section.id }} {
+      gap: 40px;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .prot-content-wrapper,
+    .prot-image-wrapper {
+      min-width: 100%;
+    }
+
+    .prot-main-img {
+      max-width: 450px;
+      margin: 0 auto;
+    }
+
+    .prot-experience-card {
+      bottom: -10px;
+      right: -10px;
+      padding: 18px 16px;
+      min-width: 120px;
+    }
+
+    .prot-heading {
+      font-size: calc({{ section.settings.h_size }}px * .85);
+    }
+
+    .prot-text {
+      max-width: 550px;
+      margin: 0 auto 30px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .prot-container-{{ section.id }} {
+      gap: 30px;
+    }
+
+    .prot-heading {
+      font-size: calc({{ section.settings.h_size }}px * .7);
+      line-height: 1.3;
+    }
+
+    .prot-text {
+      font-size: calc({{ section.settings.p_size }}px * .9);
+    }
+
+    .prot-checklist {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .prot-image-wrapper {
+      padding: 0;
+    }
+
+    .prot-main-img {
+      max-width: 100%;
+    }
+
+    .prot-experience-card {
+      bottom: -5px;
+      right: -5px;
+      padding: 14px 12px;
+    }
+
+    .prot-exp-num {
+      font-size: 28px;
+    }
+
+    .prot-label {
+      font-size: 12px;
+    }
+  }
+
+  @media (max-width: 380px) {
+
+    .prot-heading {
+      font-size: calc({{ section.settings.h_size }}px * .55);
+    }
+
+    .prot-text {
+      font-size: calc({{ section.settings.p_size }}px * .85);
+    }
+
+    .prot-experience-card {
+      padding: 12px;
+      min-width: 100px;
+    }
+
+    .prot-exp-num {
+      font-size: 24px;
+    }
+
+    .prot-container-{{ section.id }} {
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+
+{%- endstyle -%}
+
+
+<section class="prot-section-{{ section.id }}">
+  <div class="prot-container-{{ section.id }}">
+
+    <div class="prot-image-wrapper">
+      <div class="prot-dots">
+        <svg viewBox="0 0 100 100" fill="{{ section.settings.accent_color }}">
+          <circle cx="10" cy="10" r="3"/><circle cx="30" cy="10" r="3"/><circle cx="50" cy="10" r="3"/><circle cx="70" cy="10" r="3"/>
+          <circle cx="10" cy="30" r="3"/><circle cx="30" cy="30" r="3"/><circle cx="50" cy="30" r="3"/><circle cx="70" cy="30" r="3"/>
+          <circle cx="10" cy="50" r="3"/><circle cx="30" cy="50" r="3"/><circle cx="50" cy="50" r="3"/><circle cx="70" cy="50" r="3"/>
+          <circle cx="10" cy="70" r="3"/><circle cx="30" cy="70" r="3"/><circle cx="50" cy="70" r="3"/><circle cx="70" cy="70" r="3"/>
+        </svg>
+      </div>
+
+      {% if section.settings.main_image != blank %}
+        <img src="{{ section.settings.main_image | image_url: width: 1000 }}" class="prot-main-img" alt="Protection">
+      {% else %}
+        {{ 'lifestyle-2' | placeholder_svg_tag: 'prot-main-img' }}
+      {% endif %}
+
+      <div class="prot-experience-card">
+        <span class="prot-exp-num">{{ section.settings.exp_number }}</span>
+        <span class="prot-exp-label">{{ section.settings.exp_text }}</span>
+      </div>
+    </div>
+
+
+
+
+    <div class="prot-content-wrapper">
+      <span class="prot-label">{{ section.settings.label_text }}</span>
+      <h2 class="prot-heading">{{ section.settings.heading }}</h2>
+      <div class="prot-text">{{ section.settings.subtext }}</div>
+
+      <ul class="prot-checklist">
+        {% for block in section.blocks %}
+          <li class="prot-check-item" {{ block.shopify_attributes }}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            {{ block.settings.item_text }}
+          </li>
+        {% endfor %}
+      </ul>
+
+    </div>
+
+  </div>
+</section>
+
+
+{% schema %}
+{
+  "name": "Protection Section",
+  "settings": [
+    { "type": "image_picker", "id": "main_image", "label": "Main Image" },
+    { "type": "color", "id": "bg_color", "label": "Background Color", "default": "#ffffff" },
+    { "type": "color", "id": "accent_color", "label": "Accent Color (Green)", "default": "#27a770" },
+    { "type": "color", "id": "text_color", "label": "Heading Color", "default": "#1a1a1a" },
+
+    { "type": "header", "content": "Floating Card" },
+    { "type": "text", "id": "exp_number", "label": "Experience Number", "default": "25+" },
+    { "type": "text", "id": "exp_text", "label": "Experience Label", "default": "Years Experience" },
+
+    { "type": "header", "content": "Typography" },
+    { "type": "text", "id": "label_text", "label": "Top Label", "default": "Who we are" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "We're a tool for your family's protection" },
+    { "type": "richtext", "id": "subtext", "label": "Description", "default": "<p>Professional security services tailored to your needs.</p>" },
+
+    { "type": "range", "id": "h_size","min": 20,"max": 80,"step": 2,"unit": "px","label": "Heading Font Size","default": 44 },
+    { "type": "range", "id": "p_size","min": 12,"max": 24,"step": 1,"unit": "px","label": "Paragraph Font Size","default": 16 },
+
+    { "type": "header", "content": "Section Spacing" },
+    { "type": "range","id": "padding_top","min": 0,"max": 100,"step": 5,"unit": "px","default": 80,"label": "Padding Top" },
+    { "type": "range","id": "padding_bottom","min": 0,"max": 100,"step": 5,"unit": "px","default": 80,"label": "Padding Bottom" }
+  ],
+
+  "blocks": [
+    {
+      "type": "list_item",j
+      "name": "Checklist Item",
+      "settings": [
+        { "type": "text", "id": "item_text", "label": "Item Text", "default": "Professional" }
+      ]
+    }
+  ],
+
+  "presets": [
+    {
+      "name": "Protection Section",
+      "blocks": [
+        { "type": "list_item", "settings": { "item_text": "Professional" } },
+        { "type": "list_item", "settings": { "item_text": "Top Quality" } },
+        { "type": "list_item", "settings": { "item_text": "Certified" } },
+        { "type": "list_item", "settings": { "item_text": "Expertise" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
